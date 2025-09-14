@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mr Qari Sahab — Live Cricket</title>
+<style>
+  :root{
+    --bg:#050d1a;
+    --muted:#9aa7b2;
+    --accent:#25d366; /* WhatsApp green */
+    --accent-2:#00b4d8;
+    --radius:16px;
+    --glass:rgba(255,255,255,0.08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;
+    height:100%;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    background:radial-gradient(circle at top left,#0a192f,#050d1a 70%);
+    color:#e6f0f2;
+  }
+
+  a{text-decoration:none;color:inherit}
+
+  /* Container */
+  .container{
+    max-width:1100px;
+    margin:32px auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:24px;
+  }
+
+  /* Header */
+  header{
+    grid-column:1/-1;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px;
+    background:var(--glass);
+    border-radius:var(--radius);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .avatar{
+    width:64px;height:64px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--accent-2),#0096c7);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:20px;color:#052027;
+  }
+  .brand h1{margin:0;font-size:20px;font-weight:700;}
+  .brand p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .live-badge{
+    margin-left:auto;
+    display:inline-flex;
+    gap:8px;align-items:center;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(255,77,77,0.15);
+    color:#ffb3b3;font-weight:700;font-size:14px;
+    box-shadow:0 0 8px rgba(255,77,77,0.5);
+  }
+  .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:#ff4d4d;box-shadow:0 0 8px rgba(255,77,77,0.8);
+  }
+
+  /* Main */
+  main{
+    background:var(--glass);
+    border-radius:var(--radius);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.08);
+    overflow:hidden;
+  }
+  .stream{padding:12px;}
+  .video{
+    width:100%;
+    position:relative;
+    padding-top:56.25%;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,180,216,0.3);
+  }
+  .video iframe{
+    position:absolute;top:0;left:0;width:100%;height:100%;
+    border:0;
+  }
+
+  /* Sidebar */
+  aside .card{
+    background:var(--glass);
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:16px;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    transition:transform 0.2s,box-shadow 0.2s;
+  }
+  aside .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 6px 18px rgba(0,0,0,0.4);
+  }
+  .host{display:flex;gap:12px;align-items:center;}
+  .host .pic{
+    width:72px;height:72px;border-radius:12px;
+    background:linear-gradient(135deg,#ffb703,#00b4d8);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;color:#052027;font-weight:800;
+  }
+  .host h3{margin:0;font-size:18px;}
+  .host p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+
+  /* Buttons */
+  .btn{
+    padding:12px 16px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#25d366,#128c7e);
+    color:white;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:background 0.2s,transform 0.2s;
+    box-shadow:0 4px 12px rgba(37,211,102,0.4);
+  }
+  .btn:hover{
+    background:linear-gradient(135deg,#20c659,#0b5f43);
+    transform:scale(1.05);
+  }
+
+  /* Floating WhatsApp button */
+  .floating-whatsapp{
+    position:fixed;bottom:20px;right:20px;z-index:1000;
+  }
+  .floating-whatsapp a{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--accent);color:white;
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.4);
+    transition:transform 0.2s,box-shadow 0.2s;
+  }
+  .floating-whatsapp a:hover{
+    transform:scale(1.1);
+    box-shadow:0 6px 20px rgba(0,0,0,0.6);
+  }
+
+  footer{
+    grid-column:1/-1;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:12px;
+  }
+
+  @media(max-width:960px){
+    .container{grid-template-columns:1fr;padding:12px}
+    aside{order:2}
+    main{order:1}
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">QS</div>
+      <div class="brand">
+        <h1>Mr Qari Sahab — Live Cricket</h1>
+        <p>Play-by-play commentary & live stream</p>
+      </div>
+      <div class="live-badge"><span class="dot"></span> LIVE</div>
+    </header>
+
+    <main>
+      <section class="stream">
+        <!-- ✅ YouTube Live Embed -->
+        <div class="video">
+          <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nbnZYeMz6g4?si=fvKMSBA0MaigYNEk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <div class="card">
+        <div class="host">
+          <div class="pic">QS</div>
+          <div>
+            <h3>Mr Qari Sahab</h3>
+            <p>Your live cricket commentator</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ WhatsApp Join Section -->
+      <div class="card">
+        <h4 style="margin:0 0 12px 0;">📲 Join My WhatsApp Channel</h4>
+        <a class="btn" href="https://whatsapp.com/channel/0029VaffEJH2f3EFCwrsKq3j" target="_blank" rel="noopener">
+          💬 Join on WhatsApp
+        </a>
+      </div>
+    </aside>
+
+    <footer>
+      © 2025 Mr Qari Sahab • Live Cricket Streaming & WhatsApp Updates
+    </footer>
+  </div>
+
+  <!-- ✅ Floating WhatsApp button -->
+  <div class="floating-whatsapp">
+    <a href="https://whatsapp.com/channel/0029VaffEJH2f3EFCwrsKq3j" target="_blank" rel="noopener">💬</a>
+  </div>
+</body>
+</html>
